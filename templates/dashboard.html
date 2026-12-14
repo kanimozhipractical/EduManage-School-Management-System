@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | EduManage</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body class="dashboard-body">
+
+    {% include 'sidebar.html' %}
+
+    <main class="dashboard-main">
+
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome back, {{ session['admin_username'] }}!</p>
+            </div>
+
+            <div class="admin-profile">
+                <i class="bi bi-person-circle"></i>
+                <span>Administrator</span>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="welcome-banner">
+                <div>
+                    <h2>Welcome to EduManage!</h2>
+                    <p>Manage your school activities from one place.</p>
+                </div>
+                <i class="bi bi-mortarboard-fill"></i>
+            </div>
+
+            <!-- Student Statistics -->
+            <h3 class="section-title">Student Statistics</h3>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <p>Total Students</p>
+                    <h2>{{ total_students }}</h2>
+                    <span>Registered students</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    <p>Male Students</p>
+                    <h2>{{ male_students }}</h2>
+                    <span>Registered male students</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="bi bi-person-standing-dress"></i>
+                    </div>
+                    <p>Female Students</p>
+                    <h2>{{ female_students }}</h2>
+                    <span>Registered female students</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <p>Total Classes</p>
+                    <h2>{{ total_classes }}</h2>
+                    <span>Available classes</span>
+                </div>
+
+            </div>
+
+            <!-- Attendance Summary -->
+            <h3 class="section-title">Attendance Summary</h3>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="bi bi-person-check-fill"></i>
+                    </div>
+                    <p>Total Present</p>
+                    <h2>{{ total_present }}</h2>
+                    <span>Present records</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="bi bi-person-x-fill"></i>
+                    </div>
+                    <p>Total Absent</p>
+                    <h2>{{ total_absent }}</h2>
+                    <span>Absent records</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="bi bi-clock-fill"></i>
+                    </div>
+                    <p>Total Late</p>
+                    <h2>{{ total_late }}</h2>
+                    <span>Late records</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="bi bi-pie-chart-fill"></i>
+                    </div>
+                    <p>Attendance Percentage</p>
+                    <h2>{{ attendance_percentage }}%</h2>
+                    <span>Overall attendance</span>
+                </div>
+
+            </div>
+            <!-- Dashboard Charts -->
+<div class="section-title">
+    <h3>Analytics Overview</h3>
+</div>
+
+<div class="charts-grid">
+
+    <div class="chart-card">
+        <h3>Student Gender Distribution</h3>
+        <canvas id="genderChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Attendance Overview</h3>
+        <canvas id="attendanceChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>Fees Overview</h3>
+        <canvas id="feesChart"></canvas>
+    </div>
+
+</div>
+
+            <!-- Fees Summary -->
+            <h3 class="section-title">Fees Summary</h3>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div>
+                        <h4>Total Fees</h4>
+                        <h2>₹{{ total_fees }}</h2>
+                    </div>
+                    <i class="bi bi-cash-stack"></i>
+                </div>
+
+                <div class="stat-card">
+                    <div>
+                        <h4>Total Collected</h4>
+                        <h2>₹{{ total_collected }}</h2>
+                    </div>
+                    <i class="bi bi-wallet2"></i>
+                </div>
+
+                <div class="stat-card">
+                    <div>
+                        <h4>Pending Amount</h4>
+                        <h2>₹{{ pending_amount }}</h2>
+                    </div>
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+
+                <div class="stat-card">
+                    <div>
+                        <h4>Total Fee Records</h4>
+                        <h2>{{ total_fee_records }}</h2>
+                    </div>
+                    <i class="bi bi-receipt"></i>
+                </div>
+
+            </div>
+
+            <!-- Bottom Information -->
+            <div class="dashboard-bottom">
+
+                <div class="activity-card">
+                    <h3>Recent Activities</h3>
+
+                    {% if recent_activities %}
+                        {% for activity in recent_activities %}
+                        <p>
+                            <i class="bi bi-clock-history"></i>
+                            {{ activity.activity }}
+                            <small>({{ activity.activity_date }})</small>
+                        </p>
+                        {% endfor %}
+                    {% else %}
+                        <p>No recent activities available.</p>
+                    {% endif %}
+                </div>
+<div class="activity-card">
+    <h3>Quick Information</h3>
+
+    <p>
+        <i class="bi bi-mortarboard-fill"></i>
+        <strong>System:</strong> EduManage
+    </p>
+
+    <p>
+        <i class="bi bi-building"></i>
+        <strong>Type:</strong> School Management Portal
+    </p>
+
+    <p>
+        <i class="bi bi-person-circle"></i>
+        <strong>Admin:</strong> {{ session['admin_username'] }}
+    </p>
+
+    <p>
+        <i class="bi bi-calendar-check"></i>
+        <strong>Academic Year:</strong> 2026–2027
+    </p>
+
+    <p>
+        <i class="bi bi-shield-check"></i>
+        <strong>Access:</strong> Administrator
+    </p>
+
+    <p>
+        <i class="bi bi-graph-up-arrow"></i>
+        <strong>Portal Status:</strong> Active
+    </p>
+
+    <p>
+        <i class="bi bi-database-check"></i>
+        <strong>Database:</strong> Connected
+    </p>
+</div>
+            </div>
+
+        </section>
+
+    </main>
+    <script>
+    const maleStudents = Number("{{ male_students }}");
+    const femaleStudents = Number("{{ female_students }}");
+
+    const totalPresent = Number("{{ total_present }}");
+    const totalAbsent = Number("{{ total_absent }}");
+    const totalLate = Number("{{ total_late }}");
+
+    const totalFees = Number("{{ total_fees }}");
+    const totalCollected = Number("{{ total_collected }}");
+    const pendingAmount = Number("{{ pending_amount }}");
+
+    new Chart(document.getElementById('genderChart'), {
+        type: 'pie',
+        data: {
+            labels: ['Male', 'Female'],
+            datasets: [{
+                data: [maleStudents, femaleStudents],
+                backgroundColor: ['#059669', '#a7f3d0']
+            }]
+        }
+    });
+
+    new Chart(document.getElementById('attendanceChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Present', 'Absent', 'Late'],
+            datasets: [{
+                data: [totalPresent, totalAbsent, totalLate],
+                backgroundColor: ['#059669', '#ef4444', '#f59e0b']
+            }]
+        }
+    });
+
+    new Chart(document.getElementById('feesChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Total Fees', 'Collected', 'Pending'],
+            datasets: [{
+                label: 'Amount (₹)',
+                data: [totalFees, totalCollected, pendingAmount],
+                backgroundColor: ['#047857', '#10b981', '#f59e0b']
+            }]
+        },
+        options: {
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>
+    
+
+</body>
+</html>
