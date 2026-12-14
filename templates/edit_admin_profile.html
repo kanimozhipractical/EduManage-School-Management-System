@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Admin Profile | EduManage</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body class="dashboard-body">
+
+    {% include 'sidebar.html' %}
+
+    <main class="dashboard-main">
+
+        <header class="topbar">
+            <div>
+                <h2>Edit Admin Profile</h2>
+                <p>Update your administrator information.</p>
+            </div>
+
+            <div class="admin-profile">
+                <i class="bi bi-person-circle"></i>
+                <span>Administrator</span>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="welcome-banner">
+                <div>
+                    <h2>Edit Your Profile</h2>
+                    <p>Update your username and email address.</p>
+                </div>
+                <i class="bi bi-pencil-square"></i>
+            </div>
+
+            <div class="activity-card profile-card">
+
+                <div class="profile-avatar">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+
+                <h3>Personal Information</h3>
+
+                <form method="POST" class="admin-edit-form">
+
+                    <div class="admin-form-group">
+                        <label>Username</label>
+                        <input
+                            type="text"
+                            name="username"
+                            value="{{ admin.username }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label>Email Address</label>
+                        <input
+                            type="email"
+                            name="email"
+                            value="{{ admin.email }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="admin-form-actions">
+
+                        <button type="submit" class="add-btn">
+                            <i class="bi bi-check-circle"></i>
+                            Update Profile
+                        </button>
+
+                        <a href="{{ url_for('admin_profile') }}"
+                           class="cancel-profile-btn">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
