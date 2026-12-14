@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Class | EduManage</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-body">
+
+    {% include 'sidebar.html' %}
+
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <div class="topbar">
+            <div>
+                <h2>Edit Class</h2>
+                <p>Update class information</p>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="content-section">
+
+            <h3>Edit Class Details</h3>
+
+            <div class="form-container">
+
+                <form method="POST">
+
+                    <div class="form-group">
+                        <label>Class Name</label>
+
+                        <input type="text"
+                               name="class_name"
+                               value="{{ class_data.class_name }}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Section</label>
+
+                        <input type="text"
+                               name="section"
+                               value="{{ class_data.section }}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Class Teacher</label>
+
+                        <select name="class_teacher_id">
+
+                            <option value="">Select Teacher</option>
+
+                            {% for teacher in teachers %}
+
+                            <option value="{{ teacher.teacher_id }}"
+                            {% if teacher.teacher_id == class_data.class_teacher_id %}selected{% endif %}>
+
+                                {{ teacher.teacher_name }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Academic Year</label>
+
+                        <input type="text"
+                               name="academic_year"
+                               value="{{ class_data.academic_year or '' }}">
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="form-actions">
+
+                        <button type="submit" class="save-btn">
+                            <i class="bi bi-check-circle"></i>
+                            Update Class
+                        </button>
+
+                        <a href="{{ url_for('classes') }}"
+                           class="cancel-btn">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
