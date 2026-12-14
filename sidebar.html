@@ -1,0 +1,56 @@
+
+<aside class="sidebar">
+
+    <div class="sidebar-brand">
+        <i class="bi bi-mortarboard-fill"></i>
+        EduManage
+    </div>
+
+    <p class="menu-heading">MAIN MENU</p>
+
+    <a href="{{ url_for('dashboard') }}">
+        <i class="bi bi-grid"></i> Dashboard
+    </a>
+     <a href="{{ url_for('admin_profile') }}">
+    <i class="bi bi-person-circle"></i>
+    <span>Admin Profile</span>
+</a>
+    <a href="{{ url_for('students') }}">
+        <i class="bi bi-people"></i> Students
+    </a>
+
+    <a href="{{ url_for('teachers') }}">
+        <i class="bi bi-person-workspace"></i> Teachers
+    </a>
+
+    <a href="{{ url_for('classes') }}">
+        <i class="bi bi-building"></i> Classes
+    </a>
+
+    <a href="{{ url_for('attendance') }}">
+        <i class="bi bi-calendar-check"></i> Attendance
+    </a>
+
+    <a href="{{ url_for('attendance_history') }}">
+        <i class="bi bi-clock-history"></i> Attendance History
+    </a>
+
+    <a href="{{ url_for('attendance_report') }}">
+        <i class="bi bi-file-earmark-bar-graph"></i> Attendance Report
+    </a>
+
+    <a href="{{ url_for('marks') }}">
+        <i class="bi bi-journal-text"></i> Marks
+    </a>
+
+    <a href="{{ url_for('fees') }}">
+        <i class="bi bi-cash"></i> Fees
+    </a>
+
+    <div class="sidebar-bottom">
+        <a href="{{ url_for('logout') }}">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>
+
+</aside>

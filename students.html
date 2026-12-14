@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Students | EduManage</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body class="dashboard-body">
+
+    {% include 'sidebar.html' %}
+
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <h2>Student Management</h2>
+                <p>Manage student records</p>
+            </div>
+
+            <div class="admin-profile">
+                <i class="bi bi-person-circle"></i>
+                <span>Administrator</span>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <!-- Student Heading -->
+            <div class="student-heading">
+
+                <div>
+                    <h2>All Students</h2>
+                    <p>Total Students: {{ students|length }}</p>
+                </div>
+
+                <button class="add-student-btn"
+                        type="button"
+                        onclick="document.getElementById('studentForm').style.display='block'">
+
+                    <i class="bi bi-plus-lg"></i>
+                    Add Student
+
+                </button>
+
+            </div>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <p class="student-message">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+
+            <!-- Add Student Form -->
+            <div class="student-form-card" id="studentForm">
+
+                <h3>Add New Student</h3>
+
+                <form method="POST" enctype="multipart/form-data" action="{{ url_for('students') }}">
+
+                    <div class="student-form-grid">
+
+                        <input type="text"
+                               name="admission_number"
+                               placeholder="Admission Number"
+                               required>
+
+                        <input type="text"
+                               name="first_name"
+                               placeholder="First Name"
+                               required>
+
+                        <input type="text"
+                               name="last_name"
+                               placeholder="Last Name">
+
+                        <select name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+
+                        <input type="date" name="date_of_birth">
+
+                        <input type="email"
+                               name="email"
+                               placeholder="Email">
+
+                        <input type="text"
+                               name="phone"
+                               placeholder="Phone Number">
+
+                        <input type="text"
+                               name="class_name"
+                               placeholder="Class">
+
+                        <input type="text"
+                               name="section"
+                               placeholder="Section">
+
+                        <input type="text"
+                               name="parent_name"
+                               placeholder="Parent Name">
+
+                        <input type="text"
+                               name="parent_phone"
+                               placeholder="Parent Phone">
+
+                        <input type="text"
+                               name="address"
+                               placeholder="Address">
+                               <div>
+    <label>Student Photo</label>
+    <input
+        type="file"
+        name="photo"
+        accept=".jpg,.jpeg,.png"
+    >
+</div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="save-btn">
+                            <i class="bi bi-check-circle"></i>
+                            Save Student
+                        </button>
+
+                        <button type="button"
+                                class="cancel-btn"
+                                onclick="document.getElementById('studentForm').style.display='none'">
+
+                            Cancel
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- Student Records -->
+            <div class="student-table-card">
+
+                <h3>Student Records</h3>
+
+                <!-- Search -->
+                <div class="search-box mb-3">
+
+                    <input type="text"
+                           id="studentSearch"
+                           class="form-control"
+                           placeholder="Search by Name, Admission Number, Class or Phone...">
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="student-table" id="studentTable">
+
+                       <thead>
+    <tr>
+        <th>Admission No.</th>
+        <th>Photo</th>
+        <th>Student Name</th>
+        <th>Gender</th>
+        <th>Class</th>
+        <th>Phone</th>
+        <th>Action</th>
+    </tr>
+</thead>
+
+                        <tbody>
+
+                            {% for student in students %}
+
+                            <tr>
+
+                                <td>{{ student.admission_number }}</td>
+                            <td>
+    {% if student.photo %}
+        <img src="{{ url_for('static', filename=student.photo) }}"
+             alt="Student Photo"
+             class="student-photo">
+    {% else %}
+        <i class="bi bi-person-circle"
+           style="font-size:35px; color:#059669;"></i>
+    {% endif %}
+</td>
+                                <td>
+                                    {{ student.first_name }}
+                                    {{ student.last_name or '' }}
+                                </td>
+
+                                <td>{{ student.gender or '-' }}</td>
+
+                                <td>
+                                    {{ student.class_name or '-' }}
+                                    {{ student.section or '' }}
+                                </td>
+
+                                <td>{{ student.phone or '-' }}</td>
+
+                               
+
+<td>
+    <div class="student-action-buttons">
+
+        <a href="{{ url_for('student_report_card', student_id=student.student_id) }}"
+           class="report-card-btn">
+            <i class="bi bi-file-earmark-text"></i>
+            Report Card
+        </a>
+        <a href="{{ url_for('student_id_card', student_id=student.student_id) }}"
+   class="id-card-btn">
+    <i class="bi bi-person-vcard"></i> ID Card
+</a>
+
+        <a href="{{ url_for('view_student', student_id=student.student_id) }}"
+           class="btn btn-sm btn-info">
+            <i class="bi bi-eye"></i>
+            View
+        </a>
+
+        <a href="{{ url_for('edit_student', student_id=student.student_id) }}"
+           class="btn btn-sm btn-primary">
+            <i class="bi bi-pencil-square"></i>
+            Edit
+        </a>
+
+        <form method="POST"
+              action="{{ url_for('delete_student', student_id=student.student_id) }}"
+              onsubmit="return confirm('Delete this student?')">
+
+            <button type="submit" class="delete-btn">
+                <i class="bi bi-trash"></i>
+                Delete
+            </button>
+
+        </form>
+
+    </div>
+</td>
+
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="6">
+                                    No students found. Add your first student!
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="noSearchResult" style="display:none; text-align:center; padding:15px;">
+                    No matching students found.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+   
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("studentSearch");
+    const studentTable = document.getElementById("studentTable");
+
+    if (!searchInput || !studentTable) {
+        console.error("Search input or student table not found!");
+        return;
+    }
+
+    searchInput.onkeyup = function () {
+
+        let filter = searchInput.value.toLowerCase().trim();
+
+        let rows = studentTable.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+
+        for (let i = 0; i < rows.length; i++) {
+
+            let rowText = rows[i].innerText.toLowerCase();
+
+            if (rowText.includes(filter)) {
+                rows[i].style.display = "";
+            } else {
+                rows[i].style.display = "none";
+            }
+
+        }
+
+    };
+
+});
+</script>
+
+
+</body>
+</html>
