@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduManage - Public Demo</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0fdf4;
+            color: #1f2937;
+            padding: 25px;
+        }
+
+        header {
+            background: #065f46;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            margin-bottom: 8px;
+        }
+
+        .notice {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .navigation a {
+            background: white;
+            color: #065f46;
+            padding: 11px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 1px solid #a7f3d0;
+        }
+
+        .navigation a:hover {
+            background: #065f46;
+            color: white;
+        }
+
+        .content {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            overflow-x: auto;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #065f46;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 450px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #065f46;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f0fdf4;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 22px;
+            background: #065f46;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>EduManage</h1>
+    <p>School Management System</p>
+</header>
+
+<div class="notice">
+    <strong>Public Demo Mode:</strong>
+    This page displays sample information only.
+</div>
+
+<nav class="navigation">
+    <a href="{{ url_for('public_demo') }}">Dashboard</a>
+    <a href="{{ url_for('public_demo_section', section='students') }}">Students</a>
+    <a href="{{ url_for('public_demo_section', section='teachers') }}">Teachers</a>
+    <a href="{{ url_for('public_demo_section', section='classes') }}">Classes</a>
+    <a href="{{ url_for('public_demo_section', section='attendance') }}">Attendance</a>
+    <a href="{{ url_for('public_demo_section', section='marks') }}">Marks</a>
+    <a href="{{ url_for('public_demo_section', section='fees') }}">Fees</a>
+</nav>
+
+<div class="content">
+
+    <h2>{{ data.title }}</h2>
+
+    <table>
+        <thead>
+            <tr>
+                {% for column in data.columns %}
+                    <th>{{ column }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for row in data.rows %}
+                <tr>
+                    {% for value in row %}
+                        <td>{{ value }}</td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+<center>
+    <a href="{{ url_for('public_demo') }}" class="back">
+        Back to Dashboard
+    </a>
+</center>
+
+<footer>
+    EduManage School Management System | Public Demo
+</footer>
+
+</body>
+</html>
