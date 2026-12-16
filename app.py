@@ -226,6 +226,104 @@ def dashboard():
         total_fee_records=total_fee_records,
         recent_activities=recent_activities
     )
+    @app.route("/public-demo")
+def public_demo():
+
+    return render_template(
+        "public_demo.html",
+        total_students=120,
+        male_students=65,
+        female_students=55,
+        total_classes=8,
+        total_present=105,
+        total_absent=10,
+        total_late=5,
+        attendance_percentage=87.5,
+        total_fees=500000,
+        total_collected=400000,
+        pending_amount=100000,
+        total_fee_records=120,
+        recent_activities=[
+            {"activity": "New student added: Demo Student 1"},
+            {"activity": "New teacher added: Demo Teacher 1"},
+            {"activity": "Fee record added: Tuition Fee"}
+        ]
+    )
+
+
+@app.route("/public-demo/<section>")
+def public_demo_section(section):
+
+    demo_data = {
+        "students": {
+            "title": "Student Management",
+            "columns": ["Student ID", "Name", "Class", "Gender"],
+            "rows": [
+                ["ST001", "Kumar", "10-A", "Male"],
+                ["ST002", "Priya", "10-B", "Female"],
+                ["ST003", "Kavin", "9-A", "Male"]
+            ]
+        },
+
+        "teachers": {
+            "title": "Teacher Management",
+            "columns": ["Teacher ID", "Name", "Subject"],
+            "rows": [
+                ["T001", "Anitha", "Physics"],
+                ["T002", "Karthik", "Mathematics"],
+                ["T003", "Meena", "English"]
+            ]
+        },
+
+        "classes": {
+            "title": "Class Management",
+            "columns": ["Class", "Section", "Academic Year"],
+            "rows": [
+                ["10", "A", "2026-2027"],
+                ["10", "B", "2026-2027"],
+                ["9", "A", "2026-2027"]
+            ]
+        },
+
+        "attendance": {
+            "title": "Attendance Management",
+            "columns": ["Student", "Date", "Status"],
+            "rows": [
+                ["Kumar", "16-12-2026", "Present"],
+                ["Priya", "16-12-2026", "Absent"],
+                ["Kavin", "16-12-2026", "Late"]
+            ]
+        },
+
+        "marks": {
+            "title": "Marks Management",
+            "columns": ["Student", "Subject", "Marks"],
+            "rows": [
+                ["Kumar", "Mathematics", "85/100"],
+                ["Priya", "Science", "92/100"],
+                ["Kavin", "English", "78/100"]
+            ]
+        },
+
+        "fees": {
+            "title": "Fees Management",
+            "columns": ["Student", "Fee Type", "Amount", "Status"],
+            "rows": [
+                ["Kumar", "Tuition Fee", "₹10,000", "Paid"],
+                ["Priya", "Tuition Fee", "₹10,000", "Pending"],
+                ["Kavin", "Tuition Fee", "₹10,000", "Partial"]
+            ]
+        }
+    }
+
+    if section not in demo_data:
+        return "Demo page not found", 404
+
+    return render_template(
+        "public_demo_section.html",
+        data=demo_data[section]
+    )
+
 @app.route("/admin-profile")
 def admin_profile():
 
