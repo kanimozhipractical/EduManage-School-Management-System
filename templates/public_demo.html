@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduManage - Public Demo</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0fdf4;
+            color: #1f2937;
+            padding: 25px;
+        }
+
+        header {
+            background: #065f46;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            margin-bottom: 8px;
+        }
+
+        .demo-label {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .card h3 {
+            color: #64748b;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 28px;
+            font-weight: bold;
+            color: #047857;
+        }
+
+        .activities {
+            background: white;
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .activities h2 {
+            margin-bottom: 15px;
+        }
+
+        .activities p {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .login-link {
+            display: inline-block;
+            margin-top: 25px;
+            background: #065f46;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>EduManage</h1>
+        <p>School Management System</p>
+    </header>
+
+    <div class="demo-label">
+        <strong>Public Demo Mode</strong> –
+        You are viewing sample data. No real student information is displayed.
+    </div>
+
+    <h2 style="margin-bottom: 20px;">Dashboard Overview</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <p>{{ total_students }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Male Students</h3>
+            <p>{{ male_students }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Female Students</h3>
+            <p>{{ female_students }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Classes</h3>
+            <p>{{ total_classes }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Present</h3>
+            <p>{{ total_present }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Absent</h3>
+            <p>{{ total_absent }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Late</h3>
+            <p>{{ total_late }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Attendance</h3>
+            <p>{{ attendance_percentage }}%</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Fees</h3>
+            <p>₹{{ total_fees }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Collected Fees</h3>
+            <p>₹{{ total_collected }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Pending Fees</h3>
+            <p>₹{{ pending_amount }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Fee Records</h3>
+            <p>{{ total_fee_records }}</p>
+        </div>
+
+    </div>
+
+    <div class="activities">
+        <h2>Recent Activities</h2>
+
+        {% for item in recent_activities %}
+            <p>{{ item.activity }}</p>
+        {% endfor %}
+    </div>
+
+    <center>
+        <a href="{{ url_for('login') }}" class="login-link">
+            Admin Login
+        </a>
+    </center>
+
+    <footer>
+        <p>EduManage School Management System | Public Demo</p>
+    </footer>
+
+</body>
+</html>
