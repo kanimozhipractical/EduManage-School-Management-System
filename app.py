@@ -226,7 +226,8 @@ def dashboard():
         total_fee_records=total_fee_records,
         recent_activities=recent_activities
     )
-    @app.route("/public-demo")
+
+@app.route("/public-demo")
 def public_demo():
 
     return render_template(
@@ -323,6 +324,7 @@ def public_demo_section(section):
         "public_demo_section.html",
         data=demo_data[section]
     )
+
 
 @app.route("/admin-profile")
 def admin_profile():
